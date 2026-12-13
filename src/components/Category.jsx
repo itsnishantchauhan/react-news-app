@@ -7,7 +7,7 @@ const Category = ({className}) => {
 
     return (
         <Wrapper>
-            <div className={`w-fit max-w-full m-auto flex overflow-x-auto gap-5 hide-scrollbar ${className}`}>
+            <div className={`w-fit m-auto flex overflow-x-auto gap-5 hide-scrollbar ${className}`}>
                 {categories.map((item) => {
                     return (
                         <button className="btn btn-primary" key={item}>{item}</button>

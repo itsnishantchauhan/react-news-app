@@ -1,9 +1,9 @@
 import React from 'react'
 import Wrapper from './Wrapper'
 
-const Navbar = () => {
+const Navbar = ({ className }) => {
     return (
-        <>
+        <div className={`${className}`}>
             <Wrapper>
                 <div className="navbar bg-orange-500 shadow-sm">
                     <div className="flex-1">
@@ -22,7 +22,7 @@ const Navbar = () => {
                     </button>
                 </div>
             </Wrapper>
-        </>
+        </div>
     )
 }
 
