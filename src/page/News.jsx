@@ -1,7 +1,18 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Wrapper from '../components/Wrapper'
+import axios from 'axios'
 
 const News = ({className}) => {
+
+    const fetchNews= async()=>{
+        const response= await axios(`/everything?q=bitcoin&apiKey=${import.meta.env.VITE_API_KEY}`)
+        console.log(response)
+    }
+
+    useEffect(()=>{
+        fetchNews()
+    },[])
+
     return (
         <Wrapper>
             <div className={`grid grid-cols-4 gap-4 ${className}`} >
