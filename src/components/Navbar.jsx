@@ -1,7 +1,25 @@
-import React from 'react'
 import Wrapper from './Wrapper'
+import { useNewsContext } from '../context/NewsContext';
 
 const Navbar = ({ className }) => {
+
+    const { fetchNews, setNews } = useNewsContext();
+    let timer= null
+
+    const searchNews = (e) => {
+        const searchValue = e.target.value
+        if (!searchValue) return;
+
+        clearTimeout(timer);
+
+        timer = setTimeout(async() => {
+            const data = await fetchNews(`/everything?q=${searchValue}`)
+            setNews(data.articles)
+        }, 500);
+
+
+    }
+
     return (
         <div className={`${className}`}>
             <Wrapper>
@@ -10,7 +28,11 @@ const Navbar = ({ className }) => {
                         <a className="btn btn-ghost text-xl">Daily News</a>
                     </div>
                     <div className="flex gap-2">
-                        <input type="text" placeholder="Search" className="input w-24 md:w-auto" />
+                        <input
+                            type="text"
+                            placeholder="Search"
+                            className="input w-24 md:w-auto"
+                            onChange={searchNews} />
                         <div className="dropdown dropdown-end">
                         </div>
                     </div>

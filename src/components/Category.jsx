@@ -22,10 +22,10 @@ const Category = ({ className }) => {
 
     return (
         <Wrapper>
-            <div className={`w-fit  m-auto flex overflow-x-auto gap-5 hide-scrollbar ${className}`}>
+            <div className={`w-full min-w-0 m-auto flex sm:justify-center flex-nowrap overflow-x-auto gap-5 hide-scrollbar ${className}`}>
                 {categories.map((item) => {
                     return (
-                        <button className="btn btn-primary" key={item} onClick={handleClick} value={item}>{item}</button>
+                        <button className="btn btn-primary shrink-0" key={item} onClick={handleClick} value={item}>{item}</button>
                     )
                 })}
             </div>
