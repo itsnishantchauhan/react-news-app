@@ -43,7 +43,7 @@ const Card = ({details}) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div> 
     )
 }
 

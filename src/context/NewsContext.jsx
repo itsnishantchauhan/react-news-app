@@ -1,7 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import api from "../config/axios"
 
-
 const NewsContext = createContext()
 
 const NewsContextProvider = ({ children }) => {
