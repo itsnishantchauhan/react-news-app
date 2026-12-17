@@ -31,6 +31,7 @@ const Card = ({details}) => {
             <div className="card bg-base-300 shadow-sm">
                 <figure>
                     <img
+                        className='aspect-video object-contain w-full'
                         src={details?.urlToImage}
                         alt="Image unavailable" />
                 </figure>
@@ -38,7 +39,7 @@ const Card = ({details}) => {
                     <h2 className="card-title line-clamp-2">{details?.content}</h2>
                     <p className='line-clamp-3'>{details.description}</p>
                     <div className="card-actions justify-end">
-                        <button className="btn btn-primary" onClick={() => window.open(details.url, "_blank")}>Read More</button>
+                        <button className="btn badge-outline" onClick={() => window.open(details.url, "_blank")}>Read More</button>
                     </div>
                 </div>
             </div>
