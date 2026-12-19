@@ -1,30 +1,33 @@
 import { useEffect } from 'react'
 import Wrapper from '../components/Wrapper'
 import { useNewsContext } from '../context/NewsContext'
+import Loader from '../components/Loader'
 
-const News = ({className}) => {
+const News = ({ className }) => {
 
-    const {news, setNews, fetchNews}= useNewsContext()
+    const { news, setNews, fetchNews, loader } = useNewsContext()
 
-    useEffect(()=>{
-        (async()=>{
-            const data= await fetchNews()
+    useEffect(() => {
+        (async () => {
+            const data = await fetchNews()
             setNews(data.articles)
         })()
-    },[])
+    }, []) 
+
+    if(loader) return <Loader/>
 
     return (
         <Wrapper>
             <div className={`grid grid-cols-4 gap-4 ${className}`} >
-                {news.map((newsDetails, index)=>{
-                    return <Card details={newsDetails} key={index}/>
+                {news.map((newsDetails, index) => {
+                    return <Card details={newsDetails} key={index} />
                 })}
             </div>
         </Wrapper>
     )
 }
 
-const Card = ({details}) => {
+const Card = ({ details }) => {
 
     return (
         <div>
@@ -43,7 +46,7 @@ const Card = ({details}) => {
                     </div>
                 </div>
             </div>
-        </div> 
+        </div>
     )
 }
 

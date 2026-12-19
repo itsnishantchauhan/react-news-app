@@ -16,8 +16,6 @@ const Navbar = ({ className }) => {
             const data = await fetchNews(`/everything?q=${searchValue}`)
             setNews(data.articles)
         }, 500);
-
-
     }
 
     return (

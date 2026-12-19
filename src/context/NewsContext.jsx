@@ -5,9 +5,11 @@ const NewsContext = createContext()
 
 const NewsContextProvider = ({ children }) => {
 
-    const [news, setNews] = useState([])
+    const [news, setNews] = useState([]);
+    const [loader, setLoader] = useState(false);
 
-    const fetchNews = async (url= "/everything?q=india") => {
+    const fetchNews = async (url = "/everything?q=india") => {
+        setLoader(true);
 
         try {
             const response = await api.get(`${url}&apiKey=${import.meta.env.VITE_API_KEY}`)
@@ -15,13 +17,17 @@ const NewsContextProvider = ({ children }) => {
 
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoader(false)
         }
     }
 
     const value = {
         news,
         setNews,
-        fetchNews
+        fetchNews,
+        loader,
+        setLoader
     }
 
     return (
