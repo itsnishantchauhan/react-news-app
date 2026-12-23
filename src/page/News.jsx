@@ -18,7 +18,7 @@ const News = ({ className }) => {
 
     return (
         <Wrapper>
-            <div className={`grid grid-cols-4 gap-4 ${className}`} >
+            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${className}`} >
                 {news.map((newsDetails, index) => {
                     return <Card details={newsDetails} key={index} />
                 })}
