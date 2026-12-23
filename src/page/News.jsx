@@ -12,9 +12,9 @@ const News = ({ className }) => {
             const data = await fetchNews()
             setNews(data.articles)
         })()
-    }, []) 
+    }, [])
 
-    if(loader) return <Loader/>
+    if (loader) return <Loader />
 
     return (
         <Wrapper>
@@ -27,27 +27,41 @@ const News = ({ className }) => {
     )
 }
 
-const Card = ({ details }) => {
 
+const Card = ({ details }) => {
     return (
         <div>
             <div className="card bg-base-300 shadow-sm">
                 <figure>
                     <img
-                        className='aspect-video object-contain w-full'
-                        src={details?.fields.thumbnail}
-                        alt="Image unavailable" />
+                        className="aspect-video object-contain w-full"
+                        src={details?.urlToImage || ""}
+                        alt="Image unavailable"
+                    />
                 </figure>
+
                 <div className="card-body">
-                    <h2 className="card-title line-clamp-2">{details?.webTitle}</h2>
-                    <p className='line-clamp-3'>{details.fields.trailText}</p>
+                    <h2 className="card-title line-clamp-2">
+                        {details?.title}
+                    </h2>
+
+                    <p className="line-clamp-3">
+                        {details?.description}
+                    </p>
+
                     <div className="card-actions justify-end">
-                        <button className="btn badge-outline" onClick={() => window.open(details.webUrl, "_blank")}>Read More</button>
+                        <button
+                            className="btn badge-outline"
+                            onClick={() => window.open(details?.url, "_blank")}
+                        >
+                            Read More
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     )
 }
+
 
 export default News
