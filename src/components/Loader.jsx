@@ -4,7 +4,7 @@ const Loader = () => {
     return (
         <div className='flex justify-center items-center w-full min-h-[60vh]'>
             <div
-                className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"
+            className="w-10 h-10 border-4 border-t-orange-500 border-gray-300 rounded-full animate-spin"
             ></div>
         </div>
     )

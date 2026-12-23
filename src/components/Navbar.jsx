@@ -1,22 +1,24 @@
 import Wrapper from './Wrapper'
+import { useRef } from 'react'
 import { useNewsContext } from '../context/NewsContext';
 
 const Navbar = ({ className }) => {
 
     const { fetchNews, setNews } = useNewsContext();
-    let timer= null
+    const timer = useRef(null);
 
     const searchNews = (e) => {
-        const searchValue = e.target.value
+        const searchValue = e.target.value.trim();
+
+        clearTimeout(timer.current);
+
         if (!searchValue) return;
 
-        clearTimeout(timer);
-
-        timer = setTimeout(async() => {
-            const data = await fetchNews(`/everything?q=${searchValue}`)
-            setNews(data.articles)
+        timer.current = setTimeout(async () => {
+            const data = await fetchNews({ q: searchValue });
+            setNews(data.articles);
         }, 500);
-    }
+    };
 
     return (
         <div className={`${className}`}>

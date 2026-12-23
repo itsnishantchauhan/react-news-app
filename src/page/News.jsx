@@ -35,14 +35,14 @@ const Card = ({ details }) => {
                 <figure>
                     <img
                         className='aspect-video object-contain w-full'
-                        src={details?.urlToImage}
+                        src={details?.fields.thumbnail}
                         alt="Image unavailable" />
                 </figure>
                 <div className="card-body">
-                    <h2 className="card-title line-clamp-2">{details?.title}</h2>
-                    <p className='line-clamp-3'>{details.description}</p>
+                    <h2 className="card-title line-clamp-2">{details?.webTitle}</h2>
+                    <p className='line-clamp-3'>{details.fields.trailText}</p>
                     <div className="card-actions justify-end">
-                        <button className="btn badge-outline" onClick={() => window.open(details.url, "_blank")}>Read More</button>
+                        <button className="btn badge-outline" onClick={() => window.open(details.webUrl, "_blank")}>Read More</button>
                     </div>
                 </div>
             </div>

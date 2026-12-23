@@ -3,22 +3,33 @@ import { useNewsContext } from '../context/NewsContext'
 
 const Category = ({ className }) => {
 
-    const categories = ["business", "entertainment", "general", "health", "science", "sports", "technology"]
+    const sectionMap = {
+        business: "business",
+        entertainment: "culture",
+        general: "world",
+        science: "science",
+        sports: "sport",
+        technology: "technology"
+    };
 
     const { setNews, fetchNews } = useNewsContext()
 
-    const handleClick = async (e) => {
 
+    const handleClick = async (e) => {
         try {
-            
-            const cat = e.target.value
-            const data = await fetchNews(`/everything?q=${cat}`)
-            setNews(data.articles)
+            const cat = e.currentTarget.value;
+
+            const params = cat === "health"
+                ? { q: "health" }
+                : { section: sectionMap[cat] };
+
+            const data = await fetchNews(params);
+            setNews(data.articles);
 
         } catch (error) {
-            console.log(error)
+            console.log(error);
         }
-    }
+    };
 
     return (
         <Wrapper>

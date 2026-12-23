@@ -8,19 +8,30 @@ const NewsContextProvider = ({ children }) => {
     const [news, setNews] = useState([]);
     const [loader, setLoader] = useState(false);
 
-    const fetchNews = async (url = "/everything?q=india") => {
+
+    const fetchNews = async (params = { q: "india" }) => {
         setLoader(true);
 
         try {
-            const response = await api.get(`${url}&apiKey=${import.meta.env.VITE_API_KEY}`)
-            return response.data
+            const response = await api.get("/guardian", { params });
+
+            const articles = response.data.results.map((item) => ({
+                title: item.webTitle,
+                description: item.fields?.trailText || "No description available",
+                urlToImage: item.fields?.thumbnail || "",
+                url: item.webUrl
+            }));
+
+            return { articles };
 
         } catch (error) {
-            console.log(error)
+            console.log("News fetching error:", error);
+            return { articles: [] };
+
         } finally {
-            setLoader(false)
+            setLoader(false);
         }
-    }
+    };
 
     const value = {
         news,
