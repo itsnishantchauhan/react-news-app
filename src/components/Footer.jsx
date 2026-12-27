@@ -53,7 +53,7 @@ const Footer = () => {
                         </div>
                     </nav>
                     <aside>
-                        <p>Copyright © {new Date().getFullYear()}© 2026 Nishant Chauhan. Built with React. All rights reserved.</p>
+                        <p>Copyright © {new Date().getFullYear()} Nishant Chauhan. Built with React. All rights reserved.</p>
                     </aside>
                 </footer>
             </div>
