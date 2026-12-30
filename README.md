@@ -1,16 +1,65 @@
-# React + Vite
+# React News App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive news application built with React that lets users browse the latest news, explore categories, and search for articles.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View the live app](https://react-news-app-gilt-chi.vercel.app/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Browse the latest news articles.
+- Explore news by category: Business, Entertainment, General, Health, Science, Sports, and Technology.
+- Search for news with a 500ms debounce.
+- View article titles, descriptions, and thumbnail images.
+- Open the full article on The Guardian website using the Read More button.
+- Loading indicator while news is being fetched.
+- Responsive layout for different screen sizes.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React 19
+- Vite
+- JavaScript
+- Tailwind CSS 4
+- DaisyUI
+- Axios
+- React Context API
+- The Guardian Open Platform API
+- Vercel Serverless Functions
+
+## Getting Started
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/itsnishantchauhan/react-news-app.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd react-news-app
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the Vite development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## API Configuration
+
+This project uses The Guardian Open Platform API through the `/api/guardian` serverless function.
+
+Add your Guardian API key as the `GUARDIAN_API_KEY` environment variable in your Vercel project settings before deploying. The API key is kept on the server side and is not exposed in the frontend.
+
+## Repository
+
+[GitHub Repository](https://github.com/itsnishantchauhan/react-news-app)
